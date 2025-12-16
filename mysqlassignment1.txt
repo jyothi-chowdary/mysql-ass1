@@ -1,0 +1,91 @@
+mysql> show databases;
++-------------------------+
+| Database                |
++-------------------------+
+| information_schema      |
+| institute               |
+| mysql                   |
+| performance_schema      |
+| sadabadschoolmanagement |
+| sys                     |
++-------------------------+
+6 rows in set (0.00 sec)
+
+mysql> use institute;
+Database changed
+mysql> CREATE TABLE employee (name VARCHAR(50),mobile VARCHAR(15));
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> desc employee;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| name   | varchar(50) | YES  |     | NULL    |       |
+| mobile | varchar(15) | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+2 rows in set (0.03 sec)
+
+mysql> ALTER TABLE employee ADD e_id INT FIRST, ADD email VARCHAR(80) AFTER name, ADD location VARCHAR(50);
+Query OK, 0 rows affected (0.05 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc employee;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| e_id     | int         | YES  |     | NULL    |       |
+| name     | varchar(50) | YES  |     | NULL    |       |
+| email    | varchar(80) | YES  |     | NULL    |       |
+| mobile   | varchar(15) | YES  |     | NULL    |       |
+| location | varchar(50) | YES  |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> ALTER TABLE employee MODIFY e_id BIGINT;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc employee;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| e_id     | bigint      | YES  |     | NULL    |       |
+| name     | varchar(50) | YES  |     | NULL    |       |
+| email    | varchar(80) | YES  |     | NULL    |       |
+| mobile   | varchar(15) | YES  |     | NULL    |       |
+| location | varchar(50) | YES  |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> ALTER TABLE employee RENAME COLUMN name TO e_nsme;
+Query OK, 0 rows affected (0.01 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc employee;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| e_id     | bigint      | YES  |     | NULL    |       |
+| e_nsme   | varchar(50) | YES  |     | NULL    |       |
+| email    | varchar(80) | YES  |     | NULL    |       |
+| mobile   | varchar(15) | YES  |     | NULL    |       |
+| location | varchar(50) | YES  |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> ALTER TABLE employee DROP COLUMN e_id;
+Query OK, 0 rows affected (0.04 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc employee;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| e_nsme   | varchar(50) | YES  |     | NULL    |       |
+| email    | varchar(80) | YES  |     | NULL    |       |
+| mobile   | varchar(15) | YES  |     | NULL    |       |
+| location | varchar(50) | YES  |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql>
